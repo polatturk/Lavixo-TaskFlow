@@ -25,630 +25,164 @@
                 --canceled-bg: #fee2e2;
             }
 
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-                font-family: 'Inter', sans-serif;
+            [data-theme="dark"] {
+                --bg-color: #0f172a;
+                --surface: #1e293b;
+                --text-main: #f8fafc;
+                --text-muted: #94a3b8;
+                --border-color: #334155;
+                --pending-bg: rgba(245, 158, 11, 0.1);
+                --completed-bg: rgba(16, 185, 129, 0.1);
+                --canceled-bg: rgba(239, 68, 68, 0.1);
             }
 
-            body {
-                background-color: var(--bg-color);
-                display: flex;
-                min-height: 100vh;
-                color: var(--text-main);
-            }
+            * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
 
-            /* YAN MENÜ */
+            body { background-color: var(--bg-color); display: flex; min-height: 100vh; color: var(--text-main); transition: background-color 0.3s ease, color 0.3s ease; }
+
             .sidebar {
-                width: 260px;
-                background-color: var(--sidebar-bg);
-                color: #fff;
-                position: fixed;
-                height: 100%;
-                display: flex;
-                flex-direction: column;
-                box-shadow: 4px 0 10px rgba(0,0,0,0.05);
-                z-index: 10;
+                width: 260px; background-color: var(--sidebar-bg); color: #fff; position: fixed;
+                height: 100%; display: flex; flex-direction: column; box-shadow: 4px 0 10px rgba(0,0,0,0.05); z-index: 10;
             }
 
-            .logo {
-                padding: 24px;
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            .logo { padding: 24px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+            .logo i { font-size: 24px; color: #818cf8; }
+            .logo h2 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+
+            .sidebar nav ul { list-style: none; margin-top: 20px; }
+            .sidebar nav ul li a {
+                display: flex; align-items: center; padding: 14px 24px; color: #9ca3af; text-decoration: none;
+                font-size: 14px; font-weight: 500; transition: 0.2s; border-left: 3px solid transparent;
             }
+            .sidebar nav ul li a i { margin-right: 15px; font-size: 18px; width: 20px; text-align: center; }
+            .sidebar nav ul li.active a, .sidebar nav ul li a:hover { color: #fff; background-color: var(--sidebar-hover); }
+            .sidebar nav ul li.active a { border-left-color: #818cf8; }
 
-                .logo i {
-                    font-size: 24px;
-                    color: #818cf8;
-                }
+            .main-content { flex: 1; margin-left: 260px; padding: 24px 40px; display: flex; flex-direction: column; }
 
-                .logo h2 {
-                    font-size: 18px;
-                    font-weight: 700;
-                    letter-spacing: 0.5px;
-                }
-
-            .sidebar nav ul {
-                list-style: none;
-                margin-top: 20px;
-            }
-
-                .sidebar nav ul li a {
-                    display: flex;
-                    align-items: center;
-                    padding: 14px 24px;
-                    color: #9ca3af;
-                    text-decoration: none;
-                    font-size: 14px;
-                    font-weight: 500;
-                    transition: 0.2s;
-                    border-left: 3px solid transparent;
-                }
-
-                    .sidebar nav ul li a i {
-                        margin-right: 15px;
-                        font-size: 18px;
-                        width: 20px;
-                        text-align: center;
-                    }
-
-                    .sidebar nav ul li.active a, .sidebar nav ul li a:hover {
-                        color: #fff;
-                        background-color: var(--sidebar-hover);
-                    }
-
-                .sidebar nav ul li.active a {
-                    border-left-color: #818cf8;
-                }
-
-            /* ANA İÇERİK */
-            .main-content {
-                flex: 1;
-                margin-left: 260px;
-                padding: 24px 40px;
-                display: flex;
-                flex-direction: column;
-            }
-
-            /* HEADER */
             header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                background: var(--surface);
-                padding: 16px 30px;
-                border-radius: 16px;
-                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
-                margin-bottom: 30px;
-                border: 1px solid var(--border-color);
+                display: flex; justify-content: space-between; align-items: center; background: var(--surface);
+                padding: 16px 30px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+                margin-bottom: 30px; border: 1px solid var(--border-color); transition: 0.3s;
             }
 
             .search-bar {
-                display: flex;
-                align-items: center;
-                background: var(--bg-color);
-                padding: 10px 20px;
-                border-radius: 8px;
-                width: 350px;
-                border: 1px solid transparent;
-                transition: 0.3s;
+                display: flex; align-items: center; background: var(--bg-color); padding: 10px 20px;
+                border-radius: 8px; width: 350px; border: 1px solid transparent; transition: 0.3s;
             }
+            .search-bar:focus-within { background: var(--surface); border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+            .search-bar input { border: none; background: none; outline: none; margin-left: 10px; width: 100%; font-size: 14px; color: var(--text-main); }
 
-                .search-bar:focus-within {
-                    background: var(--surface);
-                    border-color: var(--primary-color);
-                    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-                }
+            .header-right { display: flex; align-items: center; gap: 24px; }
+            .icon-btn { background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; position: relative; }
+            .icon-btn::after { content: ''; position: absolute; top: 0; right: 0; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; }
 
-                .search-bar input {
-                    border: none;
-                    background: none;
-                    outline: none;
-                    margin-left: 10px;
-                    width: 100%;
-                    font-size: 14px;
-                }
+            .user-profile { display: flex; align-items: center; gap: 12px; border-left: 1px solid var(--border-color); padding-left: 24px; }
+            .user-info { display: flex; flex-direction: column; text-align: right; }
+            .user-info .name { font-size: 14px; font-weight: 600; color: var(--text-main); }
+            .user-info .role { font-size: 12px; color: var(--text-muted); }
+            .user-profile img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
 
-            .header-right {
-                display: flex;
-                align-items: center;
-                gap: 24px;
-            }
+            .page-section { display: none; animation: fadeIn 0.4s ease; }
+            .page-section.active { display: block; }
+            @@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-            .icon-btn {
-                background: none;
-                border: none;
-                font-size: 20px;
-                color: var(--text-muted);
-                cursor: pointer;
-                position: relative;
-            }
+            .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+            .stat-card { background: var(--surface); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); position: relative; overflow: hidden; transition: 0.3s; }
+            .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; }
+            .stat-card.c-pending::before { background: var(--pending); }
+            .stat-card.c-completed::before { background: var(--completed); }
+            .stat-card.c-canceled::before { background: var(--canceled); }
+            .stat-card.c-active::before { background: var(--primary-color); }
+            .stat-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+            .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 20px; }
+            .c-pending .stat-icon { background: var(--pending-bg); color: var(--pending); }
+            .c-completed .stat-icon { background: var(--completed-bg); color: var(--completed); }
+            .c-canceled .stat-icon { background: var(--canceled-bg); color: var(--canceled); }
+            .c-active .stat-icon { background: rgba(79, 70, 229, 0.1); color: var(--primary-color); }
+            .stat-title { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+            .stat-value { font-size: 28px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+            .stat-trend { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+            .trend-up { color: var(--completed); }
+            .trend-down { color: var(--canceled); }
 
-                .icon-btn::after {
-                    content: '';
-                    position: absolute;
-                    top: 0;
-                    right: 0;
-                    width: 8px;
-                    height: 8px;
-                    background: #ef4444;
-                    border-radius: 50%;
-                }
+            /* DASHBOARD ALT YERLEŞİM */
+            .dashboard-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 24px; }
+            .content-box { background: var(--surface); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 24px; transition: 0.3s; }
+            .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+            .section-header h2 { font-size: 18px; font-weight: 600; color: var(--text-main); }
+            .section-header p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
 
-            .user-profile {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                border-left: 1px solid var(--border-color);
-                padding-left: 24px;
-            }
+            .btn-primary { background: var(--primary-color); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 13px; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+            .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+            .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
+            .btn-outline:hover { background: var(--bg-color); }
 
-            .user-info {
-                display: flex;
-                flex-direction: column;
-                text-align: right;
-            }
+            /* TABLO & STATUS & PROGRESS */
+            .task-table { width: 100%; border-collapse: collapse; }
+            .task-table th { color: var(--text-muted); font-size: 12px; text-transform: uppercase; font-weight: 600; text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border-color); background: var(--bg-color); }
+            .task-table td { padding: 16px; border-bottom: 1px solid var(--border-color); font-size: 14px; vertical-align: middle; }
+            .task-table tr:hover { background-color: var(--bg-color); }
+            .assignee { display: flex; align-items: center; gap: 10px; }
+            .assignee span.avatar-badge { background:var(--bg-color); border: 1px solid var(--border-color); color:var(--text-main); padding:4px 8px; border-radius:4px; font-size:12px; font-weight:600; }
+            .progress-wrapper { width: 100px; display: flex; align-items: center; gap: 8px; }
+            .progress-bar { flex: 1; height: 6px; background: var(--border-color); border-radius: 10px; overflow: hidden; }
+            .progress-fill { height: 100%; background: var(--primary-color); border-radius: 10px; }
+            .progress-text { font-size: 12px; color: var(--text-muted); font-weight: 500; }
 
-                .user-info .name {
-                    font-size: 14px;
-                    font-weight: 600;
-                    color: var(--text-main);
-                }
-
-                .user-info .role {
-                    font-size: 12px;
-                    color: var(--text-muted);
-                }
-
-            .user-profile img {
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            }
-
-            /* SPA MANTIĞI */
-            .page-section {
-                display: none;
-                animation: fadeIn 0.4s ease;
-            }
-
-                .page-section.active {
-                    display: block;
-                }
-
-            @@keyframes fadeIn {
-                from {
-                    opacity: 0;
-                    transform: translateY(10px);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-
-            /* İSTATİSTİK KARTLARI */
-            .stats-grid {
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 20px;
-                margin-bottom: 30px;
-            }
-
-            .stat-card {
-                background: var(--surface);
-                padding: 24px;
-                border-radius: 16px;
-                border: 1px solid var(--border-color);
-                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
-                position: relative;
-                overflow: hidden;
-            }
-
-                .stat-card::before {
-                    content: '';
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 4px;
-                }
-
-                .stat-card.c-pending::before {
-                    background: var(--pending);
-                }
-
-                .stat-card.c-completed::before {
-                    background: var(--completed);
-                }
-
-                .stat-card.c-canceled::before {
-                    background: var(--canceled);
-                }
-
-                .stat-card.c-active::before {
-                    background: var(--primary-color);
-                }
-
-            .stat-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                margin-bottom: 15px;
-            }
-
-            .stat-icon {
-                width: 48px;
-                height: 48px;
-                border-radius: 12px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                font-size: 20px;
-            }
-
-            .c-pending .stat-icon {
-                background: var(--pending-bg);
-                color: var(--pending);
-            }
-
-            .c-completed .stat-icon {
-                background: var(--completed-bg);
-                color: var(--completed);
-            }
-
-            .c-canceled .stat-icon {
-                background: var(--canceled-bg);
-                color: var(--canceled);
-            }
-
-            .c-active .stat-icon {
-                background: rgba(79, 70, 229, 0.1);
-                color: var(--primary-color);
-            }
-
-            .stat-title {
-                font-size: 13px;
-                font-weight: 600;
-                color: var(--text-muted);
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-            }
-
-            .stat-value {
-                font-size: 28px;
-                font-weight: 700;
-                color: var(--text-main);
-                margin-bottom: 5px;
-            }
-
-            .stat-trend {
-                font-size: 12px;
-                font-weight: 500;
-                display: flex;
-                align-items: center;
-                gap: 4px;
-            }
-
-            .trend-up {
-                color: var(--completed);
-            }
-
-            .trend-down {
-                color: var(--canceled);
-            }
-
-            /* DASHBOARD ALT YERLEŞİM (Tablo ve Timeline) */
-            .dashboard-layout {
-                display: grid;
-                grid-template-columns: 2fr 1fr;
-                gap: 24px;
-                margin-bottom: 24px;
-            }
-
-            .content-box {
-                background: var(--surface);
-                padding: 24px;
-                border-radius: 16px;
-                border: 1px solid var(--border-color);
-                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
-                margin-bottom: 24px;
-            }
-
-            .section-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 24px;
-            }
-
-                .section-header h2 {
-                    font-size: 18px;
-                    font-weight: 600;
-                    color: var(--text-main);
-                }
-
-                .section-header p {
-                    font-size: 13px;
-                    color: var(--text-muted);
-                    margin-top: 4px;
-                }
-
-            .btn-primary {
-                background: var(--primary-color);
-                color: #fff;
-                border: none;
-                padding: 10px 18px;
-                border-radius: 8px;
-                cursor: pointer;
-                font-weight: 500;
-                font-size: 13px;
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                transition: 0.2s;
-            }
-
-                .btn-primary:hover {
-                    background: var(--primary-hover);
-                    transform: translateY(-1px);
-                }
-
-            .btn-outline {
-                background: transparent;
-                border: 1px solid var(--border-color);
-                color: var(--text-main);
-            }
-
-                .btn-outline:hover {
-                    background: var(--bg-color);
-                }
-
-            /* --- DASHBOARD TABLOLARI (SEKMELER) --- */
-            .dashboard-tabs-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 20px;
-                border-bottom: 1px solid var(--border-color);
-            }
-
-            .dashboard-tabs {
-                display: flex;
-                gap: 24px;
-            }
-
-            .tab-btn {
-                background: none;
-                border: none;
-                font-size: 14px;
-                font-weight: 600;
-                color: var(--text-muted);
-                cursor: pointer;
-                padding-bottom: 12px;
-                position: relative;
-                transition: 0.2s;
-            }
-
-                .tab-btn:hover {
-                    color: var(--text-main);
-                }
-
-                .tab-btn.active {
-                    color: var(--primary-color);
-                }
-
-                    .tab-btn.active::after {
-                        content: '';
-                        position: absolute;
-                        bottom: -1px;
-                        left: 0;
-                        width: 100%;
-                        height: 2px;
-                        background: var(--primary-color);
-                    }
-
-            .tab-content {
-                display: none;
-                animation: fadeIn 0.3s ease;
-            }
-
-                .tab-content.active {
-                    display: block;
-                }
-
-            /* TABLO */
-            .task-table {
-                width: 100%;
-                border-collapse: collapse;
-            }
-
-                .task-table th {
-                    color: var(--text-muted);
-                    font-size: 12px;
-                    text-transform: uppercase;
-                    font-weight: 600;
-                    text-align: left;
-                    padding: 12px 16px;
-                    border-bottom: 1px solid var(--border-color);
-                    background: #f9fafb;
-                }
-
-                .task-table td {
-                    padding: 16px;
-                    border-bottom: 1px solid var(--border-color);
-                    font-size: 14px;
-                    vertical-align: middle;
-                }
-
-                .task-table tr:hover {
-                    background-color: #f9fafb;
-                }
-
-            .assignee {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-            }
-
-                .assignee img {
-                    width: 28px;
-                    height: 28px;
-                    border-radius: 50%;
-                }
-
-            .status {
-                padding: 6px 12px;
-                border-radius: 20px;
-                font-size: 12px;
-                font-weight: 600;
-                display: inline-block;
-            }
-
-                .status.pending {
-                    background: var(--pending-bg);
-                    color: var(--pending);
-                }
-
-                .status.completed {
-                    background: var(--completed-bg);
-                    color: var(--completed);
-                }
-
-                .status.canceled {
-                    background: var(--canceled-bg);
-                    color: var(--canceled);
-                }
-
-                .status.active {
-                    background: rgba(79, 70, 229, 0.1);
-                    color: var(--primary-color);
-                }
+            .status { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; }
+            .status.pending { background: var(--pending-bg); color: var(--pending); }
+            .status.completed { background: var(--completed-bg); color: var(--completed); }
+            .status.canceled { background: var(--canceled-bg); color: var(--canceled); }
+            .status.active { background: rgba(79, 70, 229, 0.1); color: var(--primary-color); }
 
             /* TIMELINE */
-            .timeline {
-                position: relative;
-                padding-left: 20px;
-                margin-top: 10px;
-            }
+            .timeline { position: relative; padding-left: 20px; margin-top: 10px; }
+            .timeline::before { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: var(--border-color); }
+            .timeline-item { position: relative; margin-bottom: 24px; }
+            .timeline-item::before { content: ''; position: absolute; left: -20px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--primary-color); }
+            .timeline-time { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; }
+            .timeline-desc { font-size: 14px; color: var(--text-main); line-height: 1.4; }
+            .timeline-desc span { font-weight: 600; color: var(--primary-color); }
 
-                .timeline::before {
-                    content: '';
-                    position: absolute;
-                    left: 4px;
-                    top: 0;
-                    bottom: 0;
-                    width: 2px;
-                    background: var(--border-color);
-                }
+            /* KANBAN BOARD */
+            .kanban-board { display: flex; gap: 24px; align-items: flex-start; overflow-x: auto; padding-bottom: 20px; }
+            .kanban-col { background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 12px; width: 33.333%; min-width: 320px; padding: 16px; display: flex; flex-direction: column; gap: 16px; transition: 0.3s; }
+            .kanban-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+            .kanban-header h3 { font-size: 15px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+            .kanban-badge { background: var(--surface); border: 1px solid var(--border-color); color: var(--text-muted); padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+            .k-card { background: var(--surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); cursor: grab; transition: transform 0.2s, box-shadow 0.2s; }
+            .k-card:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -2px rgba(0,0,0,0.05); border-color: var(--primary-color); }
+            .k-card-tags { display: flex; gap: 8px; margin-bottom: 12px; }
+            .k-tag { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+            .k-tag.high { background: var(--canceled-bg); color: var(--canceled); }
+            .k-tag.medium { background: var(--pending-bg); color: var(--pending); }
+            .k-tag.low { background: rgba(79, 70, 229, 0.1); color: var(--primary-color); }
+            .k-card-title { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; line-height: 1.4; }
+            .k-card-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
+            .k-card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 4px; }
+            .k-card-date { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; font-weight: 500; }
+            .k-card-date.overdue { color: var(--canceled); }
+            .k-avatar-group { display: flex; align-items: center; }
+            .k-avatar-group span.avatar-badge { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--surface); display: flex; justify-content: center; align-items: center; font-size: 10px; background: var(--bg-color); color: var(--text-main); font-weight: 600; margin-left: -8px; }
+            .k-avatar-group span.avatar-badge:first-child { margin-left: 0; }
 
-            .timeline-item {
-                position: relative;
-                margin-bottom: 24px;
-            }
+            /* ÇALIŞANLAR KARTLARI */
+            .employee-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+            .employee-card { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); transition: transform 0.2s; }
+            .employee-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); }
+            .employee-avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px; border: 4px solid var(--bg-color); object-fit: cover; }
+            .employee-name { font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+            .employee-role { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+            .employee-actions { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+            .employee-actions button { background: var(--bg-color); border: none; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; color: var(--text-muted); transition: 0.2s; }
+            .employee-actions button:hover { background: var(--primary-color); color: #fff; }
 
-                .timeline-item::before {
-                    content: '';
-                    position: absolute;
-                    left: -20px;
-                    top: 4px;
-                    width: 10px;
-                    height: 10px;
-                    border-radius: 50%;
-                    background: var(--surface);
-                    border: 2px solid var(--primary-color);
-                }
-
-            .timeline-time {
-                font-size: 12px;
-                color: var(--text-muted);
-                margin-bottom: 4px;
-                font-weight: 500;
-            }
-
-            .timeline-desc {
-                font-size: 14px;
-                color: var(--text-main);
-                line-height: 1.4;
-            }
-
-                .timeline-desc span {
-                    font-weight: 600;
-                    color: var(--primary-color);
-                }
-
-            /* --- YENİ EKLENEN: ÇALIŞANLAR KARTLARI --- */
-            .employee-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-                gap: 24px;
-            }
-
-            .employee-card {
-                background: var(--surface);
-                border: 1px solid var(--border-color);
-                border-radius: 12px;
-                padding: 24px;
-                text-align: center;
-                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
-                transition: transform 0.2s;
-            }
-
-                .employee-card:hover {
-                    transform: translateY(-4px);
-                    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
-                }
-
-            .employee-avatar {
-                width: 80px;
-                height: 80px;
-                border-radius: 50%;
-                margin: 0 auto 16px;
-                border: 4px solid var(--bg-color);
-                object-fit: cover;
-            }
-
-            .employee-name {
-                font-size: 16px;
-                font-weight: 600;
-                color: var(--text-main);
-                margin-bottom: 4px;
-            }
-
-            .employee-role {
-                font-size: 13px;
-                color: var(--text-muted);
-                margin-bottom: 16px;
-            }
-
-            .employee-actions {
-                display: flex;
-                gap: 8px;
-                justify-content: center;
-                margin-top: 16px;
-            }
-
-                .employee-actions button {
-                    background: var(--bg-color);
-                    border: none;
-                    width: 32px;
-                    height: 32px;
-                    border-radius: 6px;
-                    cursor: pointer;
-                    color: var(--text-muted);
-                    transition: 0.2s;
-                }
-
-                    .employee-actions button:hover {
-                        background: var(--primary-color);
-                        color: #fff;
-                    }
-
+            /* FORMLAR (AYARLAR SAYFASI İÇİN) */
+            .form-group { margin-bottom: 20px; }
+            .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 14px; color: var(--text-main); }
+            .form-control { width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-color); color: var(--text-main); font-size: 14px; outline: none; transition: 0.2s; cursor: pointer;}
+            .form-control:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
     </style>
 </head>
 <body>
@@ -660,11 +194,11 @@
         </div>
         <nav>
             <ul id="main-menu">
-                <li class="active"><a href="#" data-target="dashboard-page"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
-                <li><a href="#" data-target="tasks-page"><i class="fas fa-tasks"></i> Görevler</a></li>
-                <li><a href="#" data-target="employees-page"><i class="fas fa-users"></i> Çalışanlar</a></li>
-                <li><a href="#" data-target="computers-page"><i class="fas fa-laptop"></i> Bilgisayarlar</a></li>
-                <li><a href="#" data-target="settings-page"><i class="fas fa-cog"></i> Ayarlar</a></li>
+                <li class="active"><a href="#" data-target="dashboard-page"><i class="fas fa-chart-pie"></i> <span data-i18n="menuDashboard">Dashboard</span></a></li>
+                <li><a href="#" data-target="tasks-page"><i class="fas fa-tasks"></i> <span data-i18n="menuTasks">Görevler</span></a></li>
+                <li><a href="#" data-target="employees-page"><i class="fas fa-users"></i> <span data-i18n="menuEmployees">Çalışanlar</span></a></li>
+                <li><a href="#" data-target="computers-page"><i class="fas fa-laptop"></i> <span data-i18n="menuComputers">Bilgisayarlar</span></a></li>
+                <li><a href="#" data-target="settings-page"><i class="fas fa-cog"></i> <span data-i18n="menuSettings">Ayarlar</span></a></li>
             </ul>
         </nav>
     </aside>
@@ -673,13 +207,13 @@
         <header>
             <div class="search-bar">
                 <i class="fas fa-search" style="color: var(--text-muted)"></i>
-                <input type="text" placeholder="Proje, görev veya personel ara...">
+                <input type="text" placeholder="Sistemde arama yapın..." data-i18n-placeholder="searchPlaceholder">
             </div>
             <div class="header-right">
                 <button class="icon-btn"><i class="far fa-bell"></i></button>
                 <div class="user-profile">
                     <div class="user-info">
-                        <span class="name">Yönetici Paneli</span>
+                        <span class="name" data-i18n="adminPanel">Yönetici Paneli</span>
                         <span class="role">Sistem Admin</span>
                     </div>
                     <img src="https://ui-avatars.com/api/?name=Admin&background=4f46e5&color=fff&bold=true" alt="Profil">
@@ -688,107 +222,94 @@
         </header>
 
         <section id="dashboard-page" class="page-section active">
-
             <div class="stats-grid">
                 <div class="stat-card c-pending">
                     <div class="stat-header">
-                        <span class="stat-title">Bekleyen Görevler</span>
+                        <span class="stat-title" data-i18n="statPending">Bekleyen Görevler</span>
                         <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
                     </div>
                     <div class="stat-value">14</div>
-                    <div class="stat-trend trend-down"><i class="fas fa-arrow-down"></i> %2 geçen haftaya göre</div>
+                    <div class="stat-trend trend-down"><i class="fas fa-arrow-down"></i> <span data-i18n="trendDown">%2 geçen haftaya göre</span></div>
                 </div>
                 <div class="stat-card c-completed">
                     <div class="stat-header">
-                        <span class="stat-title">Tamamlanan</span>
+                        <span class="stat-title" data-i18n="statCompleted">Tamamlanan</span>
                         <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
                     </div>
                     <div class="stat-value">85</div>
-                    <div class="stat-trend trend-up"><i class="fas fa-arrow-up"></i> %12 geçen haftaya göre</div>
+                    <div class="stat-trend trend-up"><i class="fas fa-arrow-up"></i> <span data-i18n="trendUp">%12 geçen haftaya göre</span></div>
                 </div>
                 <div class="stat-card c-canceled">
                     <div class="stat-header">
-                        <span class="stat-title">İptal Edilenler</span>
+                        <span class="stat-title" data-i18n="statCanceled">İptal Edilenler</span>
                         <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
                     </div>
                     <div class="stat-value">3</div>
-                    <div class="stat-trend"><span style="color:var(--text-muted);">Değişim yok</span></div>
+                    <div class="stat-trend"><span style="color:var(--text-muted);" data-i18n="trendFlat">Değişim yok</span></div>
                 </div>
                 <div class="stat-card c-active">
                     <div class="stat-header">
-                        <span class="stat-title">Aktif Çalışanlar</span>
+                        <span class="stat-title" data-i18n="statEmployees">Aktif Çalışanlar</span>
                         <div class="stat-icon"><i class="fas fa-users"></i></div>
                     </div>
                     <div class="stat-value">42</div>
-                    <div class="stat-trend trend-up"><i class="fas fa-arrow-up"></i> 2 yeni personel</div>
+                    <div class="stat-trend trend-up"><i class="fas fa-arrow-up"></i> <span data-i18n="trendEmp">2 yeni personel</span></div>
                 </div>
             </div>
 
             <div class="dashboard-layout">
                 <div class="content-box">
-                    <div class="dashboard-tabs-header">
-                        <div class="dashboard-tabs">
-                            <button class="tab-btn active" data-tab="urgent-tasks">Dikkat Gerektirenler</button>
-                            <button class="tab-btn" data-tab="my-tasks">Bana Atananlar</button>
-                        </div>
-                        <button class="btn-primary btn-outline" style="font-size: 12px; padding: 6px 12px;" onclick="document.querySelector('[data-target=\'tasks-page\']').click()">
-                            Tümünü Gör <i class="fas fa-arrow-right" style="margin-left: 4px;"></i>
-                        </button>
+                    <div class="section-header">
+                        <h2 data-i18n="dashTasksTitle">Güncel Görev Durumları</h2>
+                        <button class="btn-primary" onclick="document.querySelector('[data-target=\'tasks-page\']').click()"><span data-i18n="btnAllTasks">Tüm Görevlere Git</span></button>
                     </div>
-
-                    <div id="urgent-tasks" class="tab-content active">
-                        <table class="task-table">
-                            <thead>
-                                <tr>
-                                    <th>GÖREV ADI</th>
-                                    <th>ATANAN KİŞİ</th>
-                                    <th>ÖNCELİK / TARİH</th>
-                                    <th>DURUM</th>
-                                    <th style="width: 50px;">İŞLEM</th>
-                                </tr>
-                            </thead>
-                            <tbody id="urgent-tasks-list">
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div id="my-tasks" class="tab-content">
-                        <table class="task-table">
-                            <thead>
-                                <tr>
-                                    <th>GÖREV ADI</th>
-                                    <th>İLGİLİ BİRİM</th>
-                                    <th>TARİH</th>
-                                    <th>İŞLEM</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>Q3 Bütçe Onayları</strong><br><span style="color:var(--text-muted); font-size:12px;">Finans Departmanı</span></td>
-                                    <td>Yönetim</td>
-                                    <td><span style="color: var(--text-muted); font-size: 13px;">05 Temmuz</span></td>
-                                    <td><button class="btn-primary" style="padding: 6px 12px; font-size: 12px;">İncele</button></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Yeni IT Personeli Mülakatı</strong><br><span style="color:var(--text-muted); font-size:12px;">İnsan Kaynakları</span></td>
-                                    <td>İK & Yönetim</td>
-                                    <td><span style="color: var(--text-muted); font-size: 13px;">10 Temmuz</span></td>
-                                    <td><button class="btn-primary" style="padding: 6px 12px; font-size: 12px;">İncele</button></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <table class="task-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="thTask">Görev Adı</th>
+                                <th data-i18n="thAssignee">Atanan Kişi</th>
+                                <th data-i18n="thProgress">İlerleme</th>
+                                <th data-i18n="thStatus">Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Sunucu Bakımı ve Optimizasyon</strong><br><span style="color:var(--text-muted); font-size:12px;">Ana Sunucu 01</span></td>
+                                <td><div class="assignee"><span class="avatar-badge">AY</span><span>Ahmet Yılmaz</span></div></td>
+                                <td><div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill" style="width: 45%;"></div></div><span class="progress-text">%45</span></div></td>
+                                <td><span class="status pending">Sürüyor</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ağ Altyapı Yenilemesi</strong><br><span style="color:var(--text-muted); font-size:12px;">Switch Yönetimi</span></td>
+                                <td><div class="assignee"><span class="avatar-badge">K</span><span>Konstantinos</span></div></td>
+                                <td><div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill" style="width: 100%; background: var(--completed);"></div></div><span class="progress-text">%100</span></div></td>
+                                <td><span class="status completed">Tamamlandı</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>MacBook Cihaz Kurulumları</strong><br><span style="color:var(--text-muted); font-size:12px;">Yeni Personel</span></td>
+                                <td><div class="assignee"><span class="avatar-badge">AY</span><span>Ayşe Yılmaz</span></div></td>
+                                <td><div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill" style="width: 10%; background: var(--pending);"></div></div><span class="progress-text">%10</span></div></td>
+                                <td><span class="status pending">Bekliyor</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Zoom Lisans Kurulumları</strong><br><span style="color:var(--text-muted); font-size:12px;">Uluslararası Ekip</span></td>
+                                <td><div class="assignee"><span class="avatar-badge">K</span><span>Konstantinos</span></div></td>
+                                <td><div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div><span class="progress-text">%80</span></div></td>
+                                <td><span class="status pending">Sürüyor</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
                 <div class="content-box">
                     <div class="section-header">
-                        <h2 style="font-size: 16px;">Son Aktiviteler</h2>
+                        <h2 style="font-size: 16px;" data-i18n="recentActivities">Son Aktiviteler</h2>
                         <i class="fas fa-history" style="color: var(--text-muted);"></i>
                     </div>
                     <div class="timeline">
                         <div class="timeline-item">
                             <div class="timeline-time">Bugün, 14:30</div>
-                            <div class="timeline-desc"><span>Konstantinos</span> Ağ Altyapı görevini tamamladı.</div>
+                            <div class="timeline-desc"><span>Polat Türk</span> Ağ Altyapı görevini tamamladı.</div>
                         </div>
                         <div class="timeline-item">
                             <div class="timeline-time">Bugün, 11:15</div>
@@ -796,7 +317,89 @@
                         </div>
                         <div class="timeline-item">
                             <div class="timeline-time">Dün, 16:45</div>
-                            <div class="timeline-desc"><span>Ayşe Yılmaz</span> yeni görev atadı: Cihaz Kurulumları.</div>
+                            <div class="timeline-desc"><span>Doğukan Özdemir</span> yeni görev atadı: Cihaz Kurulumları.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tasks-page" class="page-section">
+            <div class="section-header" style="margin-bottom: 24px;">
+                <div>
+                    <h2 data-i18n="menuTasks">Tüm Görevler</h2>
+                    <p data-i18n="tasksDesc">Projelerin ve şirket içi operasyonların kart görünümünde detaylı takibi</p>
+                </div>
+                <div style="display:flex; gap:16px;">
+                    <button class="btn-primary"><i class="fas fa-plus"></i> <span data-i18n="newTask">Yeni Görev</span></button>
+                </div>
+            </div>
+
+            <div class="kanban-board">
+                <div class="kanban-col">
+                    <div class="kanban-header">
+                        <h3 data-i18n="colActive">Aktif Görevler <span class="kanban-badge">3</span></h3>
+                    </div>
+                    
+                    <div class="k-card" draggable="true">
+                        <div class="k-card-tags"><span class="k-tag high">Yüksek Öncelik</span><span class="k-tag low">IT Destek</span></div>
+                        <h4 class="k-card-title">MicroSIP İstemci Güncellemesi</h4>
+                        <p class="k-card-desc">Şirket içi tüm bilgisayarlarda MicroSIP yazılımının en güncel sürüme yükseltilmesi.</p>
+                        <div class="k-card-footer">
+                            <div class="k-card-date overdue"><i class="far fa-clock"></i> 02 Tem</div>
+                            <div class="k-avatar-group"><span class="avatar-badge">YŞ</span></div>
+                        </div>
+                    </div>
+
+                    <div class="k-card" draggable="true">
+                        <div class="k-card-tags"><span class="k-tag medium">Orta</span><span class="k-tag low">Yazılım</span></div>
+                        <h4 class="k-card-title">Slack Bot Entegrasyonu</h4>
+                        <p class="k-card-desc">Departmanlar arası iletişimi hızlandırmak için Slack bildirim botunun API kurulumları.</p>
+                        <div class="k-card-footer">
+                            <div class="k-card-date"><i class="far fa-clock"></i> 05 Tem</div>
+                            <div class="k-avatar-group"><span class="avatar-badge">K</span><span class="avatar-badge">PT</span></div>
+                        </div>
+                    </div>
+
+                    <div class="k-card" draggable="true">
+                        <div class="k-card-tags"><span class="k-tag high">Yüksek Öncelik</span><span class="k-tag low">IT Departmanı</span></div>
+                        <h4 class="k-card-title">MacBook Pro M2 Kurulumları</h4>
+                        <p class="k-card-desc">Yeni gelen personele tahsis edilecek cihazların şirket politikalarına göre ayarlanması.</p>
+                        <div class="k-card-footer">
+                            <div class="k-card-date"><i class="far fa-clock"></i> Bugün</div>
+                            <div class="k-avatar-group"><span class="avatar-badge">OD</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kanban-col">
+                    <div class="kanban-header">
+                        <h3 data-i18n="colCompleted">Tamamlananlar <span class="kanban-badge">1</span></h3>
+                    </div>
+
+                    <div class="k-card" draggable="true" style="opacity: 0.7;">
+                        <div class="k-card-tags"><span class="k-tag medium" style="background: var(--completed-bg); color: var(--completed);" data-i18n="tagCompleted">Tamamlandı</span><span class="k-tag low">Finans Yazılımı</span></div>
+                        <h4 class="k-card-title" style="text-decoration: line-through; color: var(--text-muted);">Garanti BBVA API Testleri</h4>
+                        <p class="k-card-desc">Sistem üzerinden otomatik ödeme eşleşmelerinin ve vadesiz hesap bağlantılarının testi.</p>
+                        <div class="k-card-footer">
+                            <div class="k-card-date"><i class="fas fa-check-double"></i> 01 Tem</div>
+                            <div class="k-avatar-group"><span class="avatar-badge">AY</span><span class="avatar-badge">PT</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kanban-col">
+                    <div class="kanban-header">
+                        <h3 data-i18n="colCanceled">İptal Edilenler <span class="kanban-badge">1</span></h3>
+                    </div>
+
+                    <div class="k-card" draggable="true" style="opacity: 0.7;">
+                        <div class="k-card-tags"><span class="k-tag high" data-i18n="tagCanceled">İptal Edildi</span><span class="k-tag low">Donanım</span></div>
+                        <h4 class="k-card-title" style="text-decoration: line-through; color: var(--text-muted);">Eski Sunucuların Hurdaya Çıkışı</h4>
+                        <p class="k-card-desc">Yönetim kurulu kararıyla donanım yenileme projesi Q4'e ertelendiği için iptal edilmiştir.</p>
+                        <div class="k-card-footer">
+                            <div class="k-card-date"><i class="fas fa-times-circle"></i> 28 Haz</div>
+                            <div class="k-avatar-group"><span class="avatar-badge">OD</span></div>
                         </div>
                     </div>
                 </div>
@@ -806,10 +409,10 @@
         <section id="employees-page" class="page-section">
             <div class="section-header" style="margin-bottom: 24px;">
                 <div>
-                    <h2>Personel Yönetimi</h2>
-                    <p>Şirket içi çalışan listesi ve departmanlar</p>
+                    <h2 data-i18n="menuEmployees">Personel Yönetimi</h2>
+                    <p data-i18n="empDesc">Şirket içi çalışan listesi ve departmanlar</p>
                 </div>
-                <button class="btn-primary"><i class="fas fa-user-plus"></i> Yeni Personel Ekle</button>
+                <button class="btn-primary"><i class="fas fa-user-plus"></i> <span data-i18n="newEmp">Yeni Personel Ekle</span></button>
             </div>
 
             <div class="employee-grid">
@@ -819,8 +422,8 @@
                     <div class="employee-role">Yazılım Mühendisi</div>
                     <span class="status active">Aktif Çalışan</span>
                     <div class="employee-actions">
-                        <button title="Profili Görüntüle"><i class="far fa-user"></i></button>
-                        <button title="Mesaj Gönder"><i class="far fa-envelope"></i></button>
+                        <button><i class="far fa-user"></i></button>
+                        <button><i class="far fa-envelope"></i></button>
                     </div>
                 </div>
 
@@ -830,8 +433,8 @@
                     <div class="employee-role">Finans Departmanı</div>
                     <span class="status active">Aktif Çalışan</span>
                     <div class="employee-actions">
-                        <button title="Profili Görüntüle"><i class="far fa-user"></i></button>
-                        <button title="Mesaj Gönder"><i class="far fa-envelope"></i></button>
+                        <button><i class="far fa-user"></i></button>
+                        <button><i class="far fa-envelope"></i></button>
                     </div>
                 </div>
 
@@ -841,8 +444,8 @@
                     <div class="employee-role">Sistem Yöneticisi</div>
                     <span class="status active">Aktif Çalışan</span>
                     <div class="employee-actions">
-                        <button title="Profili Görüntüle"><i class="far fa-user"></i></button>
-                        <button title="Mesaj Gönder"><i class="far fa-envelope"></i></button>
+                        <button><i class="far fa-user"></i></button>
+                        <button><i class="far fa-envelope"></i></button>
                     </div>
                 </div>
 
@@ -852,8 +455,8 @@
                     <div class="employee-role">IT Destek Uzmanı</div>
                     <span class="status canceled">İzinde</span>
                     <div class="employee-actions">
-                        <button title="Profili Görüntüle"><i class="far fa-user"></i></button>
-                        <button title="Mesaj Gönder"><i class="far fa-envelope"></i></button>
+                        <button><i class="far fa-user"></i></button>
+                        <button><i class="far fa-envelope"></i></button>
                     </div>
                 </div>
             </div>
@@ -863,21 +466,21 @@
             <div class="content-box">
                 <div class="section-header">
                     <div>
-                        <h2>Donanım Envanteri</h2>
-                        <p>Şirket zimmetindeki bilgisayar ve cihazların durumu</p>
+                        <h2 data-i18n="menuComputers">Donanım Envanteri</h2>
+                        <p data-i18n="compDesc">Şirket zimmetindeki bilgisayar ve cihazların durumu</p>
                     </div>
-                    <button class="btn-primary"><i class="fas fa-laptop-medical"></i> Yeni Cihaz Kaydet</button>
+                    <button class="btn-primary"><i class="fas fa-laptop-medical"></i> <span data-i18n="newComp">Yeni Cihaz Kaydet</span></button>
                 </div>
 
                 <table class="task-table">
                     <thead>
                         <tr>
-                            <th>Cihaz Modeli</th>
-                            <th>Seri No / Etiket</th>
-                            <th>Zimmetli Personel</th>
-                            <th>Satın Alma</th>
-                            <th>Durum</th>
-                            <th>İşlem</th>
+                            <th data-i18n="thModel">Cihaz Modeli</th>
+                            <th data-i18n="thSerial">Seri No / Etiket</th>
+                            <th data-i18n="thAssignee2">Zimmetli Personel</th>
+                            <th data-i18n="thDate">Satın Alma</th>
+                            <th data-i18n="thStatus">Durum</th>
+                            <th data-i18n="thAction">İşlem</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -918,14 +521,84 @@
             </div>
         </section>
 
-        <section id="tasks-page" class="page-section"><div class="content-box"><h2>Görevler Sayfası (Kanban vs.) Yapım Aşamasında</h2></div></section>
-        <section id="settings-page" class="page-section"><div class="content-box"><h2>Ayarlar Sayfası Yapım Aşamasında</h2></div></section>
+        <section id="settings-page" class="page-section">
+            <div class="content-box" style="max-width: 600px;">
+                <div class="section-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+                    <div>
+                        <h2 data-i18n="menuSettings">Ayarlar</h2>
+                        <p data-i18n="settingsDesc">Sistem dilini ve görünümünü buradan yönetebilirsiniz.</p>
+                    </div>
+                </div>
+
+                <form style="margin-top: 24px;">
+                    <div class="form-group">
+                        <label data-i18n="labelLanguage">Sistem Dili</label>
+                        <select id="language-select" class="form-control">
+                            <option value="tr">Türkçe</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="labelTheme">Tema Görünümü</label>
+                        <select id="theme-select" class="form-control">
+                            <option value="light" data-i18n="themeLight">Aydınlık (Light)</option>
+                            <option value="dark" data-i18n="themeDark">Karanlık (Dark)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <button type="button" class="btn-primary" id="save-settings-btn">
+                            <i class="fas fa-save"></i> <span data-i18n="btnSave">Ayarları Kaydet</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
 
     </main>
 
     <script>
-            // --- ANA MENÜ (SPA) GEÇİŞ MANTIĞI ---
+            // --- DİL SÖZLÜĞÜ (DICTIONARY) ---
+            const translations = {
+                tr: {
+                    menuDashboard: "Dashboard", menuTasks: "Görevler", menuEmployees: "Çalışanlar", menuComputers: "Bilgisayarlar", menuSettings: "Ayarlar",
+                    adminPanel: "Yönetici Paneli", searchPlaceholder: "Sistemde arama yapın...",
+                    statPending: "Bekleyen Görevler", statCompleted: "Tamamlanan", statCanceled: "İptal Edilenler", statEmployees: "Aktif Çalışanlar",
+                    trendDown: "%2 geçen haftaya göre", trendUp: "%12 geçen haftaya göre", trendFlat: "Değişim yok", trendEmp: "2 yeni personel",
+                    dashTasksTitle: "Güncel Görev Durumları", btnAllTasks: "Tüm Görevlere Git", recentActivities: "Son Aktiviteler",
+                    thTask: "Görev Adı", thAssignee: "Atanan Kişi", thProgress: "İlerleme", thStatus: "Durum",
+                    tasksDesc: "Projelerin ve şirket içi operasyonların kart görünümünde detaylı takibi", newTask: "Yeni Görev",
+                    colActive: "Aktif Görevler", colCompleted: "Tamamlananlar", colCanceled: "İptal Edilenler",
+                    tagCompleted: "Tamamlandı", tagCanceled: "İptal Edildi",
+                    empDesc: "Şirket içi çalışan listesi ve departmanlar", newEmp: "Yeni Personel Ekle",
+                    compDesc: "Şirket zimmetindeki bilgisayar ve cihazların durumu", newComp: "Yeni Cihaz Kaydet",
+                    thModel: "Cihaz Modeli", thSerial: "Seri No / Etiket", thAssignee2: "Zimmetli Personel", thDate: "Satın Alma", thAction: "İşlem",
+                    settingsDesc: "Sistem dilini ve görünümünü buradan yönetebilirsiniz.", labelLanguage: "Sistem Dili", labelTheme: "Tema Görünümü",
+                    themeLight: "Aydınlık (Light)", themeDark: "Karanlık (Dark)", btnSave: "Ayarları Kaydet"
+                },
+                en: {
+                    menuDashboard: "Dashboard", menuTasks: "Tasks", menuEmployees: "Employees", menuComputers: "Computers", menuSettings: "Settings",
+                    adminPanel: "Admin Panel", searchPlaceholder: "Search in system...",
+                    statPending: "Pending Tasks", statCompleted: "Completed", statCanceled: "Canceled", statEmployees: "Active Employees",
+                    trendDown: "2% down from last week", trendUp: "12% up from last week", trendFlat: "No change", trendEmp: "2 new staff",
+                    dashTasksTitle: "Current Task Status", btnAllTasks: "Go to All Tasks", recentActivities: "Recent Activities",
+                    thTask: "Task Name", thAssignee: "Assignee", thProgress: "Progress", thStatus: "Status",
+                    tasksDesc: "Detailed tracking of projects and operations in card view", newTask: "New Task",
+                    colActive: "Active Tasks", colCompleted: "Completed", colCanceled: "Canceled",
+                    tagCompleted: "Completed", tagCanceled: "Canceled",
+                    empDesc: "Internal employee list and departments", newEmp: "Add New Employee",
+                    compDesc: "Status of company-assigned computers and devices", newComp: "Register New Device",
+                    thModel: "Device Model", thSerial: "Serial / Tag", thAssignee2: "Assigned To", thDate: "Purchase Date", thAction: "Action",
+                    settingsDesc: "Manage system language and appearance here.", labelLanguage: "System Language", labelTheme: "Theme Appearance",
+                    themeLight: "Light", themeDark: "Dark", btnSave: "Save Settings"
+                }
+            };
+
+            // --- SAYFA YÜKLENDİĞİNDE ÇALIŞACAK KODLAR ---
             document.addEventListener("DOMContentLoaded", () => {
+                
+                // 1. SPA MENÜ GEÇİŞLERİ
                 const menuLinks = document.querySelectorAll('#main-menu a');
                 const pages = document.querySelectorAll('.page-section');
 
@@ -940,82 +613,51 @@
                     });
                 });
 
-                // --- DASHBOARD SEKME (TAB) GEÇİŞ MANTIĞI ---
-                const tabBtns = document.querySelectorAll('.tab-btn');
-                const tabContents = document.querySelectorAll('.tab-content');
+                // 2. AYARLAR: TEMA VE DİL KAYDETME İŞLEMİ
+                const saveBtn = document.getElementById('save-settings-btn');
+                const themeSelect = document.getElementById('theme-select');
+                const langSelect = document.getElementById('language-select');
 
-                tabBtns.forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        tabBtns.forEach(b => b.classList.remove('active'));
-                        tabContents.forEach(c => c.classList.remove('active'));
-                        btn.classList.add('active');
+                saveBtn.addEventListener('click', () => {
+                    // Temayı Uygula
+                    const selectedTheme = themeSelect.value;
+                    document.documentElement.setAttribute('data-theme', selectedTheme);
 
-                        const targetId = btn.getAttribute('data-tab');
-                        document.getElementById(targetId).classList.add('active');
+                    // Dili Uygula
+                    const selectedLang = langSelect.value;
+                    updateLanguage(selectedLang);
+
+                    // Kullanıcıya Görsel Geri Bildirim Ver
+                    const originalText = translations[selectedLang].btnSave;
+                    saveBtn.innerHTML = `<i class="fas fa-check"></i> ${selectedLang === 'tr' ? 'Kaydedildi!' : 'Saved!'}`;
+                    saveBtn.style.backgroundColor = 'var(--completed)';
+                    
+                    setTimeout(() => {
+                        saveBtn.innerHTML = `<i class="fas fa-save"></i> <span data-i18n="btnSave">${originalText}</span>`;
+                        saveBtn.style.backgroundColor = 'var(--primary-color)';
+                    }, 2000);
+                });
+
+                // Çeviri Fonksiyonu
+                function updateLanguage(lang) {
+                    const dict = translations[lang];
+                    
+                    // Normal metinleri çevir
+                    document.querySelectorAll('[data-i18n]').forEach(element => {
+                        const key = element.getAttribute('data-i18n');
+                        if (dict[key]) {
+                            element.textContent = dict[key];
+                        }
                     });
-                });
-            });
 
-            // --- DİNAMİK ACİL GÖREVLER MANTIĞI (JS) ---
-            let allUrgentTasks = [
-                { id: 1, title: "Zoom Lisans Kurulumu", desc: "Uluslararası Ekip", assignee: "Konstantinos", initials: "K", date: "2026-07-02T16:00:00", status: "Gecikiyor", color: "#ef4444" },
-                { id: 2, title: "Finans Raporu Onayı", desc: "Yönetim Kurulu", assignee: "Ayşe Yılmaz", initials: "AY", date: "2026-07-03T10:30:00", status: "Sürüyor", color: "#f59e0b" },
-                { id: 3, title: "MacBook Cihaz Kurulumları", desc: "Yeni Personel", assignee: "Polat Türk", initials: "PT", date: "2026-07-04T14:00:00", status: "Bekliyor", color: "#4f46e5" },
-                { id: 4, title: "Ağ Altyapı Yenilemesi", desc: "Switch Yönetimi", assignee: "Yusuf Şimşek", initials: "YŞ", date: "2026-07-05T09:00:00", status: "Bekliyor", color: "#4f46e5" },
-                { id: 5, title: "Eski Donanımların Depoya Alınması", desc: "Lojistik", assignee: "Okan Demirkan", initials: "OD", date: "2026-07-08T16:00:00", status: "Bekliyor", color: "#4f46e5" }
-            ];
-
-            function renderUrgentTasks() {
-                const tbody = document.getElementById('urgent-tasks-list');
-                if (!tbody) return; // Sayfada yoksa hata vermesin
-
-                tbody.innerHTML = '';
-
-                // Tarihe göre sırala
-                allUrgentTasks.sort((a, b) => new Date(a.date) - new Date(b.date));
-
-                // İlk 3'ü kes
-                const top3Tasks = allUrgentTasks.slice(0, 3);
-
-                if(top3Tasks.length === 0) {
-                     tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding: 30px;">Harika! Bekleyen acil görev kalmadı.</td></tr>';
-                     return;
+                    // Placeholder metinlerini çevir
+                    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                        const key = element.getAttribute('data-i18n-placeholder');
+                        if (dict[key]) {
+                            element.placeholder = dict[key];
+                        }
+                    });
                 }
-
-                top3Tasks.forEach(task => {
-                    const taskDate = new Date(task.date);
-                    const formattedDate = taskDate.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td><strong>${task.title}</strong><br><span style="color:var(--text-muted); font-size:12px;">${task.desc}</span></td>
-                        <td>
-                            <div class="assignee">
-                                <span style="background:#e2e8f0; color:#475569; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:600;">${task.initials}</span>
-                                <span>${task.assignee}</span>
-                            </div>
-                        </td>
-                        <td><span style="color: ${task.color}; font-size: 13px; font-weight: 600;"><i class="far fa-clock"></i> ${formattedDate}</span></td>
-                        <td><span class="status pending" ${task.status === 'Gecikiyor' ? 'style="background: #fee2e2; color: #ef4444;"' : ''}>${task.status}</span></td>
-                        <td style="text-align:center;">
-                            <button onclick="completeTask(${task.id})" title="Görevi Tamamla" style="background:none; border:none; cursor:pointer; color:var(--completed); font-size: 20px; transition: 0.2s;">
-                                <i class="fas fa-check-circle"></i>
-                            </button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
-
-            // Görev tamamlandığında
-            window.completeTask = function(taskId) {
-                allUrgentTasks = allUrgentTasks.filter(t => t.id !== taskId);
-                renderUrgentTasks();
-            };
-
-            // Sayfa yüklendiğinde görevleri çek
-            document.addEventListener("DOMContentLoaded", () => {
-                renderUrgentTasks();
             });
     </script>
 </body>
