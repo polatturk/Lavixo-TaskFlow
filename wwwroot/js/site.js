@@ -158,13 +158,6 @@ function loadTaskDetail(taskId, element) {
         element.style.borderLeftColor = 'var(--primary-color)';
     }
 
-    // Yükleniyor animasyonu ekle (Kullanıcı verinin çekildiğini anlasın)
-    document.getElementById('task-detail-panel').innerHTML = `
-        <div style="text-align: center; color: var(--text-muted); margin-top: 150px;">
-            <i class="fas fa-spinner fa-spin" style="font-size: 40px; margin-bottom: 20px;"></i>
-            <p>Loading task details...</p>
-        </div>`;
-
     // GERÇEK VERİTABANINDAN VERİYİ ÇEK!
     fetch(`/Task/GetDetails/${taskId}`)
         .then(response => {
@@ -175,10 +168,6 @@ function loadTaskDetail(taskId, element) {
             // Gelen partial view'ı sağ tarafa bas
             document.getElementById('task-detail-panel').innerHTML = html;
         })
-        .catch(err => {
-            console.error(err);
-            document.getElementById('task-detail-panel').innerHTML = "<p style='color:#ef4444; text-align:center; margin-top:100px;'>Could not load task details.</p>";
-        });
 }
 
 // 2. SEKMELERİ FİLTRELE (Active / Completed / Canceled)
@@ -199,18 +188,6 @@ function filterTasks(status, btnElement) {
     
 }
 
-    function openEditTaskModal(taskId) {
-        // Gerçek bir sistemde bu fonksiyon AJAX ile görevin bilgilerini çeker
-        // ve düzenleme formunu doldurarak ekranda gösterir.
-
-        console.log("Edit Task ID:", taskId);
-
-        // Şimdilik yönlendirme yapabiliriz veya mevcut modalı düzenleme modunda açabiliriz.
-        // Eğer bir Edit sayfası varsa:
-        // window.location.href = `/Task/Edit/${taskId}`;
-        
-        alert("Edit modal will open for task ID: " + taskId + "\n(You can implement a fetch request here to load data into the modal.)");
-}
 
 document.addEventListener("DOMContentLoaded", function () {
     // 1. Sekmeleri aktif et
