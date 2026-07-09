@@ -1,75 +1,99 @@
 ﻿@model Lavixo_TaskFlow.Models.Task
 
-<div class="task-detail-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; animation: fadeIn 0.3s ease;">
-    <div>
-        <h2 style="font-size: 24px; color: var(--text-main); margin-bottom: 12px; font-weight: 600;">@Model.Title</h2>
-        <div style="display: flex; gap: 12px; align-items: center;">
-            <span class="status @Model.Status.ToString().ToLower()" style="padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;">
-                @Model.Status
-            </span>
-            <span style="font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px;">
-                <i class="fas fa-flag" style="color: @(Model.Priority.ToString() == "High" ? "#ef4444" : (Model.Priority.ToString() == "Medium" ? "#f59e0b" : "#10b981"))"></i>
-                @Model.Priority Priority
-            </span>
+@{
+    // Önceliğe göre renk belirleme
+    string priorityColor = Model.Priority.ToString() == "High" ? "#ef4444" :
+                           Model.Priority.ToString() == "Medium" ? "#f59e0b" : "#10b981";
+
+    // Duruma göre arka plan ve yazı rengi belirleme
+    string statusBg = Model.Status.ToString() == "Active" ? "rgba(79, 70, 229, 0.1)" :
+                      Model.Status.ToString() == "Completed" ? "rgba(16, 185, 129, 0.1)" : "rgba(239, 68, 68, 0.1)";
+    string statusColor = Model.Status.ToString() == "Active" ? "#4f46e5" :
+                         Model.Status.ToString() == "Completed" ? "#10b981" : "#ef4444";
+}
+
+<div style="animation: fadeIn 0.3s ease; display: flex; flex-direction: column; gap: 24px;">
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+            <h2 style="font-size: 26px; color: var(--text-main); margin-bottom: 12px; font-weight: 600;">@Model.Title</h2>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <span style="padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: @statusBg; color: @statusColor; border: 1px solid @statusBg;">
+                    @Model.Status
+                </span>
+                <span style="font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
+                    <i class="fas fa-flag" style="color: @priorityColor;"></i> @Model.Priority Priority
+                </span>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn-outline" onclick="openEditTaskModal('@Model.Id')" style="padding: 8px 16px; border-radius: 6px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main); cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; transition: 0.2s;" onmouseover="this.style.background='var(--bg-color)'" onmouseout="this.style.background='transparent'">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+            @if (Model.Status != Lavixo_TaskFlow.Enums.TaskStatus.Completed)
+            {
+                <button class="btn-primary" onclick="completeTask('@Model.Id')" style="padding: 8px 16px; border-radius: 6px; background: #10b981; color: white; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; transition: 0.2s;">
+                    <i class="fas fa-check"></i> Complete
+                </button>
+            }
         </div>
     </div>
 
-    @if (User.IsInRole("Admin") || Model.CreatedByUserId == ViewBag.CurrentUserId)
-    {
-        <button class="btn-outline" onclick="openEditTaskModal('@Model.Id')" style="padding: 8px 16px; border-radius: 6px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;">
-            <i class="fas fa-edit"></i> Edit Task
-        </button>
-    }
-</div>
+    <div style="padding: 24px; background: var(--bg-color); border-radius: 12px; border: 1px solid var(--border-color);">
+        <h4 style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;"><i class="fas fa-align-left" style="margin-right: 6px;"></i> Description</h4>
+        <p style="color: var(--text-main); line-height: 1.7; font-size: 14px; white-space: pre-wrap;">
+            @(string.IsNullOrEmpty(Model.Description) ? "No description provided for this task." : Model.Description)
+        </p>
+    </div>
 
-<div class="task-detail-body" style="padding: 24px; background: var(--bg-color); border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 24px;">
-    <h4 style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Description</h4>
-    <p style="color: var(--text-main); line-height: 1.6; font-size: 14px; white-space: pre-wrap;">
-        @(string.IsNullOrEmpty(Model.Description) ? "No description provided for this task." : Model.Description)
-    </p>
-</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
 
-<div class="task-detail-footer" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-    <div style="padding: 20px; background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px;">
-        <h4 style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;"><i class="fas fa-users" style="margin-right: 6px;"></i> Assigned To</h4>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-            @if (Model.Assignments != null && Model.Assignments.Any())
-            {
-                foreach (var assign in Model.Assignments)
+        <div style="padding: 20px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 12px;">
+            <h4 style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; font-weight: 600;"><i class="fas fa-users" style="margin-right: 6px;"></i> Assigned To</h4>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                @if (Model.Assignments != null && Model.Assignments.Any())
                 {
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <span class="avatar-badge" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 50%; font-size: 12px; font-weight: 600;">
-                            @(assign.User.Name.Substring(0, 1) + assign.User.Surname.Substring(0, 1))
-                        </span>
-                        <div>
-                            <div style="font-size: 14px; color: var(--text-main); font-weight: 500;">@assign.User.Name @assign.User.Surname</div>
-                            <div style="font-size: 12px; color: var(--text-muted);">@assign.User.Role</div>
-                        </div>
-                    </div>
-                }
-            }
-            else
-            {
-                <span style="font-size: 13px; color: var(--text-muted);">No one assigned yet.</span>
-            }
-        </div>
-    </div>
+                    foreach (var assign in Model.Assignments)
+                    {
+                        // İsmin baş harflerini al (Örnek: Polat Türk -> PT)
+                        var initials = assign.User.Name.Substring(0, 1).ToUpper() + assign.User.Surname.Substring(0, 1).ToUpper();
 
-    <div style="padding: 20px; background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px;">
-        <h4 style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;"><i class="fas fa-info-circle" style="margin-right: 6px;"></i> Task Info</h4>
-        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
-            <div style="display: flex; justify-content: space-between;">
-                <span style="color: var(--text-muted);">Created Date:</span>
-                <span style="color: var(--text-main); font-weight: 500;">@Model.CreatedDate.ToString("dd MMM yyyy, HH:mm")</span>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-                <span style="color: var(--text-muted);">Created By:</span>
-                <span style="color: var(--text-main); font-weight: 500;">User ID: @Model.CreatedByUserId</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border-color);">
-                <span style="color: var(--text-muted);">Task ID:</span>
-                <span style="color: var(--text-muted); font-family: monospace;">...@(Model.Id.ToString().Substring(Model.Id.ToString().Length - 8))</span>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px;">
+                                @initials
+                            </div>
+                            <div>
+                                <div style="font-size: 14px; color: var(--text-main); font-weight: 500;">@assign.User.Name @assign.User.Surname</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">@assign.User.Role</div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <span style="font-size: 13px; color: var(--text-muted);">Unassigned</span>
+                }
             </div>
         </div>
+
+        <div style="padding: 20px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 12px;">
+            <h4 style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; font-weight: 600;"><i class="fas fa-info-circle" style="margin-right: 6px;"></i> Task Info</h4>
+            <div style="display: flex; flex-direction: column; gap: 14px; font-size: 13px;">
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: var(--text-muted);"><i class="far fa-calendar-alt" style="margin-right: 6px;"></i> Created:</span>
+                    <span style="color: var(--text-main); font-weight: 500;">@Model.CreatedDate.ToString("dd MMM yyyy, HH:mm")</span>
+                </div>
+
+                <div style="width: 100%; height: 1px; background: var(--border-color); margin: 4px 0;"></div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: var(--text-muted);"><i class="far fa-user" style="margin-right: 6px;"></i> Reporter:</span>
+                    <span style="color: var(--text-main); font-weight: 500;">ID: @Model.CreatedByUserId</span>
+                </div>
+
+            </div>
+        </div>
+
     </div>
 </div>

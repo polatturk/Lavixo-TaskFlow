@@ -50,23 +50,13 @@ namespace Lavixo_TaskFlow.Controllers
                 ViewBag.MyTasks = new List<Lavixo_TaskFlow.Models.Task>();
             }
 
-            // 4. All Tasks (Dinamik Liste)
             var allTasks = _context.Tasks
-                .Include(t => t.Assignments)
-                .ThenInclude(a => a.User)
-                .OrderByDescending(t => t.CreatedDate)
-                .ToList();
+        .Include(t => t.Assignments)
+        .ThenInclude(a => a.User)
+        .OrderByDescending(t => t.CreatedDate)
+        .ToList();
 
-            // Veritabanı boşsa örnek veri oluştur
-                ViewBag.AllTasks = new List<Lavixo_TaskFlow.Models.Task>
-                {
-                    new Lavixo_TaskFlow.Models.Task { Id = Guid.NewGuid(), Title = "Server Maintenance", Status = Lavixo_TaskFlow.Enums.TaskStatus.Active, CreatedDate = DateTime.Now },
-                    new Lavixo_TaskFlow.Models.Task { Id = Guid.NewGuid(), Title = "Slack Bot Integration", Status = Lavixo_TaskFlow.Enums.TaskStatus.Active, CreatedDate = DateTime.Now.AddHours(-2) },
-                    new Lavixo_TaskFlow.Models.Task { Id = Guid.NewGuid(), Title = "MacBook Pro Setup", Status = Lavixo_TaskFlow.Enums.TaskStatus.Active, CreatedDate = DateTime.Now.AddDays(-1) },
-                    new Lavixo_TaskFlow.Models.Task { Id = Guid.NewGuid(), Title = "API Documentation", Status = Lavixo_TaskFlow.Enums.TaskStatus.Completed, CreatedDate = DateTime.Now.AddDays(-3) },
-                    new Lavixo_TaskFlow.Models.Task { Id = Guid.NewGuid(), Title = "Bug Fix: Login Error", Status = Lavixo_TaskFlow.Enums.TaskStatus.Cancelled, CreatedDate = DateTime.Now.AddDays(-5) }
-                };
-
+            ViewBag.AllTasks = allTasks;
             return View();
         }
     }
