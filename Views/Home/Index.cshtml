@@ -191,7 +191,7 @@
                                         {
                                             <tr>
                                                 <td><strong>@task.Title</strong><br><span style="color:var(--text-muted); font-size:12px;">@task.Description</span></td>
-                                                <td><div class="assignee"><span>@task.CreatedByUserId</span></div></td>
+                                                <td><div class="assignee"><span>@(task.CreatedByUser != null ? $"{task.CreatedByUser.Name} {task.CreatedByUser.Surname}" : "Sistem")</span></div></td>
                                                 <td>@(task.CreatedDate?.ToString("dd.MM.yyyy") ?? "-")</td>
                                                 <td><span class="status @task.Status.ToString().ToLower()">@task.Status</span></td>
                                             </tr>

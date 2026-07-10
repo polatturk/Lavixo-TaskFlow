@@ -75,11 +75,10 @@ namespace Lavixo_TaskFlow.Controllers
             if (task == null) return Content("Task not found.");
 
             // Mevcut kullanıcının ID'sini View'a gönder (Düzenleme yetkisi için)
-            var userName = User.Identity.Name;
-            var currentUser = _context.Users.FirstOrDefault(u => u.Username == userName);
-            if (currentUser != null)
+            var reporter = _context.Users.FirstOrDefault(u => u.Id == task.CreatedByUserId);
+            if (reporter != null)
             {
-                ViewBag.CurrentUserId = currentUser.Id;
+                task.CreatedByUser = reporter;
             }
 
             return PartialView("_TaskDetailPartial", task);

@@ -27,22 +27,24 @@ namespace Lavixo_TaskFlow.Controllers
                 ViewBag.Role = user.Role.ToString();
             }
 
-            // 1. Tüm çalışanlar
             ViewBag.Employees = _context.Users.ToList();
 
-            // 2. Urgent Tasks (Priority 3)
+            // 1. Urgent Tasks (Priority 3) - CreatedByUser dahil edildi
             ViewBag.UrgentTasks = _context.Tasks
-                .Include(t => t.Assignments)
-                .ThenInclude(a => a.User)
+                .Include(t => t.Assignments).ThenInclude(a => a.User)
+                .Include(t => t.CreatedByUser) // Kullanıcı ismi için eklendi
                 .Where(t => (int)t.Priority == 3)
                 .ToList();
 
-            // 3. Assigned to Me
+            // 2. Assigned to Me - Task'in kendisi ve CreatedByUser dahil edildi
+            // 2. Assigned to Me
             if (ViewBag.Role != "Admin" && user != null)
             {
                 ViewBag.MyTasks = _context.TaskAssignments
                     .Where(ta => ta.UserId == user.Id)
-                    .Select(ta => ta.Task)
+                    .Include(ta => ta.Task)              // Önce Task'i dahil et
+                    .ThenInclude(t => t.CreatedByUser)   // Ardından Task'in içindeki kullanıcıyı dahil et
+                    .Select(ta => ta.Task)               // Sonra Task'e dönüş yap
                     .ToList();
             }
             else
@@ -50,13 +52,13 @@ namespace Lavixo_TaskFlow.Controllers
                 ViewBag.MyTasks = new List<Lavixo_TaskFlow.Models.Task>();
             }
 
-            var allTasks = _context.Tasks
-        .Include(t => t.Assignments)
-        .ThenInclude(a => a.User)
-        .OrderByDescending(t => t.CreatedDate)
-        .ToList();
+            // 3. All Tasks - CreatedByUser dahil edildi
+            ViewBag.AllTasks = _context.Tasks
+                .Include(t => t.Assignments).ThenInclude(a => a.User)
+                .Include(t => t.CreatedByUser) // Kullanıcı ismi için eklendi
+                .OrderByDescending(t => t.CreatedDate)
+                .ToList();
 
-            ViewBag.AllTasks = allTasks;
             return View();
         }
     }
